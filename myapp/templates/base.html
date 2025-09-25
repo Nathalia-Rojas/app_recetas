@@ -3,157 +3,102 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>{% block title %}App de Recetas{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    {% block extra_css %}{% endblock %}
   </head>
   <body>
-    <h1></h1>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     
     <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#">App de Recetas</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#" onclick="showView('main-view')">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#recetas-section" onclick="showView('main-view')">Recetas</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" onclick="showView('contact-view')">Contacto</a>
-                    </li>
-                </ul>
-            </div>
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'index' %}">Delicias Caseras</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'index' %}">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if request.path == '/recetas/' %}active{% endif %}" href="{% url 'recetas' %}">Recetas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if request.path == '/contacto/' %}active{% endif %}" href="{% url 'contacto' %}">Contacto</a>
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
-    <!-- Vista Principal (Inicio y Recetas) -->
-        <div id="main-view">
-            <!-- Jumbotron -->
-            <div class="jumbotron text-center">
-                <div class="container">
-                    <h1 class="display-4">Encuentra tu Próxima Comida Favorita</h1>
-                    <p class="lead">Explora una colección de recetas cuidadosamente seleccionadas para inspirar tu cocina diaria.</p>
-                </div>
-            </div>
 
-            <!-- Sección de Recetas -->
-            <section id="recetas-section" class="py-5">
-                <div class="container">
-                    <h2 class="section-title">Últimas Recetas</h2>
-                    <div id="recipe-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                        <!-- Las tarjetas de recetas se insertarán aquí con JavaScript -->
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Vista de Detalle de Receta (oculta por defecto) -->
-        <div id="recipe-detail-view" class="py-5" style="display:none;">
-            <div class="container">
-                <button class="btn btn-outline-secondary mb-4" onclick="showView('main-view')">&larr; Volver a las recetas</button>
-                <div id="recipe-content">
-                    <!-- El contenido de la receta se insertará aquí -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Vista de Contacto (oculta por defecto) -->
-        <div id="contact-view" class="py-5" style="display:none;">
-            <div class="container">
-                <h2 class="section-title">Contáctanos</h2>
-                <div class="row justify-content-center">
-                    <div class="col-md-8">
-                        <div id="contact-form-container">
-                            <form id="contact-form">
-                                <div class="mb-3">
-                                    <label for="name" class="form-label">Nombre</label>
-                                    <input type="text" class="form-control" id="name" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="email" class="form-label">Correo Electrónico</label>
-                                    <input type="email" class="form-control" id="email" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="message" class="form-label">Mensaje</label>
-                                    <textarea class="form-control" id="message" rows="5" required></textarea>
-                                </div>
-                                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
-                            </form>
-                        </div>
-                        <div id="contact-success-message" class="alert alert-success text-center" style="display:none;">
-                            <h4>¡Gracias por tu mensaje!</h4>
-                            <p>Nos pondremos en contacto contigo pronto.</p>
-                            <button class="btn btn-primary" onclick="showView('main-view')">Volver al Inicio</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
+    <main class="py-4">
+      <div class="container">
+        {% block content %}
+        <!-- Contenido de cada página -->
+        {% endblock content %}
+      </div>
     </main>
+
     <footer class="bg-dark text-light py-5 mt-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h5 class="mb-3 border-bottom pb-2">Contacto</h5>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-map-marker-alt me-2"></i>Calle del Café 123, Ciudad</li>
-                        <li><i class="fas fa-phone me-2"></i>(123) 456-7890</li>
-                        <li><i class="fas fa-envelope me-2"></i>info@nuestracafeteria.com</li>
-                    </ul>
-                </div>
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h5 class="mb-3 border-bottom pb-2">Nuestros Proveedores</h5>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-check me-2"></i>Café Supremo S.A.</li>
-                        <li><i class="fas fa-check me-2"></i>Granos del Valle Ltda.</li>
-                        <li><i class="fas fa-check me-2"></i>Finca La Esperanza</li>
-                        <li><i class="fas fa-check me-2"></i>Arábica Gourmet Inc.</li>
-                        <li><i class="fas fa-check me-2"></i>Cafés del Mundo E.I.R.L.</li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5 class="mb-3 border-bottom pb-2">Síguenos</h5>
-                    <div class="d-flex justify-content-start">
-                        <a href="https://www.facebook.com/nuestracafeteria" class="text-light me-3 social-icon">
-                            <i class="fab fa-facebook-f fa-2x"></i>
-                        </a>
-                        <a href="https://www.instagram.com/nuestracafeteria" class="text-light me-3 social-icon">
-                            <i class="fab fa-instagram fa-2x"></i>
-                        </a>
-                        <a href="https://twitter.com/nuestracafeteria" class="text-light social-icon">
-                            <i class="fab fa-twitter fa-2x"></i>
-                        </a>
-                    </div>
-                    <div class="mt-4">
-                        <h6>Suscríbete a nuestro boletín</h6>
-                        <form class="mt-2">
-                            <div class="input-group">
-                                <input type="email" class="form-control" placeholder="Tu email" aria-label="Tu email" aria-describedby="button-addon2">
-                                <button class="btn btn-outline-light" type="button" id="button-addon2">Suscribir</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h5 class="mb-3 border-bottom pb-2">Contáctanos</h5>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-map-marker-alt me-2"></i>Calle Sabor y Tradición 456, Ciudad Gourmet</li>
+              <li><i class="fas fa-phone me-2"></i>(555) 123-4567</li>
+              <li><i class="fas fa-envelope me-2"></i>contacto@deliciascaseras.com</li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h5 class="mb-3 border-bottom pb-2">Nuestros Colaboradores</h5>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-check me-2"></i>Ingredientes Frescos Ltda.</li>
+              <li><i class="fas fa-check me-2"></i>Especias y Aromas S.A.</li>
+              <li><i class="fas fa-check me-2"></i>Granja Natural Orgánica</li>
+              <li><i class="fas fa-check me-2"></i>Sabores del Mundo</li>
+              <li><i class="fas fa-check me-2"></i>Mercado Local Gourmet</li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5 class="mb-3 border-bottom pb-2">Síguenos</h5>
+            <div class="d-flex justify-content-start">
+              <a href="https://www.facebook.com/deliciascaseras" class="text-light me-3 social-icon" target="_blank" rel="noopener">
+                <i class="fab fa-facebook-f fa-2x"></i>
+              </a>
+              <a href="https://www.instagram.com/deliciascaseras" class="text-light me-3 social-icon" target="_blank" rel="noopener">
+                <i class="fab fa-instagram fa-2x"></i>
+              </a>
+              <a href="https://twitter.com/deliciascaseras" class="text-light social-icon" target="_blank" rel="noopener">
+                <i class="fab fa-twitter fa-2x"></i>
+              </a>
             </div>
-            <hr class="mt-4 mb-3">
-            <div class="row">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-0">&copy; 2025
-                         Aroma Celestial. Todos los derechos reservados.</p>
+            <div class="mt-4">
+              <h6>Suscríbete a nuestro boletín</h6>
+              <form class="mt-2">
+                <div class="input-group">
+                  <input type="email" class="form-control" placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" aria-describedby="button-addon2">
+                  <button class="btn btn-outline-light" type="button" id="button-addon2">Suscribir</button>
                 </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <a href="#" class="text-light me-2">Política de Privacidad</a>
-                    <a href="#" class="text-light">Términos de Servicio</a>
-                </div>
+              </form>
             </div>
+          </div>
         </div>
+        <hr class="mt-4 mb-3">
+        <div class="row">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">&copy; 2025 Delicias Caseras. Todos los derechos reservados.</p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <a href="#" class="text-light me-2">Política de Privacidad</a>
+            <a href="#" class="text-light">Términos de Servicio</a>
+          </div>
+        </div>
+      </div>
     </footer>
 
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
 </html>

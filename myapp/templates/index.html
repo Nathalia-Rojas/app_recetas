@@ -1,20 +1,41 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Inicio - Recetas{% endblock %}
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  </head>
-  <body>
-    <h1></h1>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    
-    
+{% block title %}Inicio - Delicias Caseras{% endblock %}
 
-</body>
-</html>
+{% block content %}
+  <!-- Jumbotron -->
+  <div class="jumbotron text-center bg-light py-5 mb-4 rounded-3">
+    <div class="container">
+      <h1 class="display-4">¡Bienvenido a Delicias Caseras!</h1>
+      <p class="lead">Descubre las mejores recetas para preparar en casa con ingredientes simples y mucho amor.</p>
+    </div>
+  </div>
+
+  <!-- Últimas Recetas -->
+  <section class="mb-5">
+    <div class="container">
+      <h2 class="mb-4">Últimas Recetas</h2>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for receta in recetas %}
+          <div class="col">
+            <div class="card h-100">
+              {% if receta.imagen %}
+                <img src="{{ receta.imagen.url }}" class="card-img-top" alt="{{ receta.nombre }}">
+              {% else %}
+                <img src="{% static 'default.jpg' %}" class="card-img-top" alt="Imagen por defecto">
+              {% endif %}
+              <div class="card-body">
+                <h5 class="card-title">{{ receta.nombre }}</h5>
+                <p class="card-text">{{ receta.instrucciones|truncatewords:20 }}</p>
+                <a href="#" class="btn btn-primary">Ver receta</a>  <!-- Aquí irá el detalle luego -->
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <p>No hay recetas aún. ¡Agrega algunas desde el panel de admin!</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
