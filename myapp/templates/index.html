@@ -28,7 +28,7 @@
               <div class="card-body">
                 <h5 class="card-title">{{ receta.nombre }}</h5>
                 <p class="card-text">{{ receta.instrucciones|truncatewords:20 }}</p>
-                <a href="#" class="btn btn-primary">Ver receta</a>  <!-- Aquí irá el detalle luego -->
+                <a href="{% url 'detalle_receta' receta.id %}" class="btn btn-primary">Ver receta</a>
               </div>
             </div>
           </div>

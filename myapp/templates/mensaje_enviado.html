@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Mensaje Enviado - Delicias Caseras{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="mb-4 text-success">¡Gracias por tu mensaje!</h2>
+    <p>Hemos recibido tu mensaje y te responderemos lo antes posible.</p>
+    <a href="{% url 'index' %}" class="btn btn-primary mt-3">Volver al inicio</a>
+</div>
+{% endblock %}

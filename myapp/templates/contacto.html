@@ -3,6 +3,23 @@
 {% block title %}Contacto - Delicias Caseras{% endblock %}
 
 {% block content %}
-<h1>Contáctanos</h1>
-<p>Esta es la página de contacto.</p>
+<div class="container mt-5">
+    <h2 class="mb-4">Contacto</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mt-3">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+</div>
 {% endblock %}
+
+
