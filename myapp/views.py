@@ -9,7 +9,7 @@ def index(request):
 
 def detalle_receta(request, receta_id): #manejo de excepciones
     receta = get_object_or_404(Receta, pk=receta_id)
-    return render(request, 'receta_detalle.html', {'receta': receta})
+    return render(request, 'detalle_receta.html', {'receta': receta})
 
 def contacto(request):
     if request.method == 'POST':
